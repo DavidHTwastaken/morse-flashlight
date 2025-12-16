@@ -197,11 +197,17 @@ class _MyHomePageState extends State<MyHomePage> {
     String text = textController.value.text;
     String morseCode = textToMorse(text);
     final betweenLoopsTime = _timeUnitMS * 10;
-
-    _timer =
-        Timer.periodic(Duration(milliseconds: betweenLoopsTime), (timer) async {
-      await _flashMorse(morseCode);
+    setState((){
+      _flashing = true;
     });
+    _flashMorse(morseCode).then((d)async{
+      await turnLightOff();
+      setState((){_flashing=false;});
+    });
+    // _timer =
+    //     Timer.periodic(Duration(milliseconds: betweenLoopsTime), (timer) async {
+    //   await _flashMorse(morseCode);
+    // });
   }
 
   @override
